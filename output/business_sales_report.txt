@@ -1,0 +1,43 @@
+==================================================================
+                      BUSINESS SALES REPORT                       
+                           (2026-11-28)                           
+==================================================================
+Total orders        : 120
+Total revenue       : 3,975,220.00
+Average order value : 33,126.83
+
+--- REVENUE BY REGION ---
+           revenue
+region            
+West    1519010.00
+North   1167920.00
+South    864250.00
+East     409040.00
+Unknown   15000.00
+
+--- REVENUE BY CATEGORY ---
+               revenue
+category              
+Electronics 3004000.00
+Furniture    809000.00
+Stationery   162220.00
+
+Best product  : Laptop (1,260,000.00)
+Worst product : Notebook (46,200.00)
+Best month    : June 2026
+
+--- MONTHLY TREND ---
+          revenue  change_%
+month                      
+2026-01 637270.00        - 
+2026-02 566890.00    -11.04
+2026-03 732210.00     29.16
+2026-04 670910.00     -8.37
+2026-05 521720.00    -22.24
+2026-06 846220.00     62.20
+
+--- INSIGHTS ---
+* West is the top region with 38.21% of revenue.
+* Electronics contributes 75.57% of total revenue.
+* Revenue was highest in June 2026 (846,220.00).
+==================================================================

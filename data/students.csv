@@ -1,0 +1,21 @@
+student_id,name,department,gender,maths,science,english,attendance_pct,city
+101,Asha Rao,CSE,F,92.0,88,79.0,95.0,Pune
+102,Ravi Kumar,ECE,M,67.0,72,,81.5,Delhi
+103,Meena Iyer,CSE,F,45.0,52,58.0,60.0,Chennai
+104,Sameer Khan,MECH,M,,66,70.0,74.0,Delhi
+101,Asha Rao,CSE,F,92.0,88,79.0,95.0,Pune
+105,Priya Sharma,ECE,F,78.0,81,74.0,90.0,Mumbai
+106,Rahul Gupta,MECH,M,32.0,48,55.0,68.0,Delhi
+107,Kiran Das,CSE,M,88.0,91,85.0,88.0,Kolkata
+109,Arjun Mehta,ECE,M,71.0,65,69.0,79.0,Ahmedabad
+110,Neha Singh,CSE,F,85.0,87,85.0,79.5,Lucknow
+111,Karan Malhotra,MECH,M,60.0,58,63.0,72.0,Chandigarh
+112,Rohit Verma,CSE,M,74.0,70,,83.0,Jaipur
+113,Sneha Pillai,ECE,F,82.0,79,88.0,92.0,Kochi
+114,Anjali Nair,CSE,F,69.0,75,72.0,85.0,
+115,Pooja Reddy,MECH,F,55.0,28,61.0,77.0,Hyderabad
+116,Vikram Joshi,CSE,M,91.0,84,89.0,96.0,Pune
+117,Farhan Ali,ECE,M,34.0,59,62.0,70.0,Bhopal
+118,Divya Menon,ECE,F,76.0,80,77.0,88.5,Chennai
+119,Amit Patel,MECH,M,66.0,71,30.0,81.0,Surat
+107,Kiran Das,CSE,M,88.0,91,85.0,88.0,Kolkata

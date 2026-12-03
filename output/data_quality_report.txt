@@ -1,0 +1,29 @@
+==================================================================
+                       DATA QUALITY REPORT                        
+                           (2026-11-28)                           
+==================================================================
+
+### Dataset: students
+Rows before / after     : 20 / 18
+Missing values (before) : maths=1, english=2, city=1
+Non-numeric text found  : none
+Invalid values flagged  : none
+Exact duplicate rows    : 2
+Duplicate ids removed   : 0
+Fixes applied:
+  - numeric filled (median): {'maths': 1, 'english': 2}
+  - text filled 'Unknown' : 1  (rows dropped: 0)
+  - text standardised (strip + case)
+
+### Dataset: sales
+Rows before / after     : 122 / 120
+Missing values (before) : region=1, quantity=1
+Non-numeric text found  : none
+Invalid values flagged  : {'quantity': 1}
+Exact duplicate rows    : 2
+Duplicate ids removed   : 0
+Fixes applied:
+  - numeric filled (median): {'quantity': 2}
+  - text filled 'Unknown' : 1  (rows dropped: 0)
+  - text standardised (strip + case)
+==================================================================

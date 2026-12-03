@@ -1,0 +1,57 @@
+==================================================================
+                    STUDENT PERFORMANCE REPORT                    
+                           (2026-11-28)                           
+==================================================================
+Total students analysed : 18
+Overall average         : 69.43%
+Highest / Lowest        : 88.00% (Kiran Das) / 45.00% (Rahul Gupta)
+Pass / Fail             : 14 / 4
+
+--- DEPARTMENT SUMMARY ---
+            students  avg_pct    top_scorer
+department                                 
+CSE                7    77.62     Kiran Das
+ECE                6    71.39  Sneha Pillai
+MECH               5    55.60   Sameer Khan
+
+--- TOP 5 STUDENTS ---
+ student_id         name department  percentage grade
+        107    Kiran Das        CSE       88.00     A
+        116 Vikram Joshi        CSE       88.00     A
+        101     Asha Rao        CSE       86.33     A
+        110   Neha Singh        CSE       85.67     A
+        113 Sneha Pillai        ECE       83.00     A
+
+--- BOTTOM 5 STUDENTS ---
+ student_id        name department  percentage grade
+        106 Rahul Gupta       MECH       45.00     E
+        115 Pooja Reddy       MECH       48.00     E
+        103  Meena Iyer        CSE       51.67     D
+        117  Farhan Ali        ECE       51.67     D
+        119  Amit Patel       MECH       55.67     D
+
+--- GRADE DISTRIBUTION ---
+       count  percent
+grade                
+A+         0     0.00
+A          5    27.78
+B          5    27.78
+C          3    16.67
+D          3    16.67
+E          2    11.11
+F          0     0.00
+Most common grade: A
+
+--- ATTENDANCE CONCERNS (< 75%) ---
+          name  attendance_pct       city
+    Meena Iyer           60.00    Chennai
+   Rahul Gupta           68.00      Delhi
+    Farhan Ali           70.00     Bhopal
+Karan Malhotra           72.00 Chandigarh
+   Sameer Khan           74.00      Delhi
+
+--- INSIGHTS ---
+* CSE has the highest department average (77.62%).
+* 22.2% of students failed at least one subject.
+* Students with attendance below 75% average 19.24 percentage points lower in marks.
+==================================================================

@@ -1,0 +1,11 @@
+student_id,name,department,gender,maths,science,english,attendance_pct,city
+201, asha  rao ,cse,f,92,88,79.0,95.0,pune
+202,Ravi Kumar,ECE,M,105,72,79.0,81.5,Delhi
+203,Meena Iyer,cse,F,45,52,58.0,160.0,Chennai
+204,Sameer Khan,MECH,M,abc,66,70.0,74.0,delhi
+201,Asha Rao,CSE,F,92,88,79.0,95.0,Pune
+205,Neha Singh,CSE,F,85,87,85.0,79.5,Lucknow
+206,Karan Malhotra,mech,M,-10,58,63.0,72.0,Chandigarh
+205,Neha Singh,CSE,F,60,87,85.0,79.5,Lucknow
+207,,ECE,F,70,70,70.0,80.0,Kochi
+208,Farhan Ali,ECE,M,34,59,,70.0,

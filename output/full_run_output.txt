@@ -1,0 +1,551 @@
+
+==================================================================
+1. DATA LOADING
+==================================================================
+--- Students (raw) ---
+Shape   : 20 rows x 9 columns
+Columns : ['student_id', 'name', 'department', 'gender', 'maths', 'science', 'english', 'attendance_pct', 'city']
+Data types:
+  student_id     int64
+  name           str
+  department     str
+  gender         str
+  maths          float64
+  science        int64
+  english        float64
+  attendance_pct float64
+  city           str
+First 5 rows:
+ student_id        name department gender  maths  science  english  attendance_pct    city
+        101    Asha Rao        CSE      F   92.0       88     79.0            95.0    Pune
+        102  Ravi Kumar        ECE      M   67.0       72      NaN            81.5   Delhi
+        103  Meena Iyer        CSE      F   45.0       52     58.0            60.0 Chennai
+        104 Sameer Khan       MECH      M    NaN       66     70.0            74.0   Delhi
+        101    Asha Rao        CSE      F   92.0       88     79.0            95.0    Pune
+
+--- Sales (raw) ---
+Shape   : 122 rows x 7 columns
+Columns : ['order_id', 'product', 'category', 'region', 'quantity', 'unit_price', 'order_date']
+Data types:
+  order_id       int64
+  product        str
+  category       str
+  region         str
+  quantity       float64
+  unit_price     float64
+  order_date     str
+First 5 rows:
+ order_id   product   category region  quantity  unit_price order_date
+     5001 Bookshelf  Furniture   West       1.0      6500.0 2026-01-15
+     5002  Notebook Stationery  North      25.0       120.0 2026-04-13
+     5003   Stapler Stationery   East      24.0       180.0 2026-03-16
+     5004  Notebook Stationery  North      40.0       120.0 2026-04-14
+     5005  Notebook Stationery   East      26.0       120.0 2026-02-22
+
+--- Departments ---
+Shape   : 3 rows x 3 columns
+Columns : ['department', 'hod', 'building']
+Data types:
+  department     str
+  hod            str
+  building       str
+First 5 rows:
+department                hod building
+       CSE Dr. Anita Deshmukh  Block A
+       ECE   Dr. Rajesh Menon  Block B
+      MECH   Dr. Suresh Patil  Block C
+
+DataFrame built from a list of dictionaries (FR-02):
+ student_id   name  maths
+          1 Demo A     50
+          2 Demo B     60
+
+==================================================================
+2. DATA CLEANING
+==================================================================
+Missing values per column - Students (before cleaning):
+maths      1
+english    2
+city       1
+Missing values per column - Sales (before cleaning):
+region      1
+quantity    1
+------------- CLEANING SUMMARY (students) -------------
+Rows before cleaning    : 20
+Duplicate rows removed  : 2  (exact=2, by id=0)
+Missing values (before) : maths=1, english=2, city=1
+Missing numeric filled  : 3 (strategy: median)
+Missing text filled     : 1 ('Unknown')
+Rows after cleaning     : 18
+--------------------------------------------------------
+------------- CLEANING SUMMARY (sales) -------------
+Rows before cleaning    : 122
+Duplicate rows removed  : 2  (exact=2, by id=0)
+Missing values (before) : region=1, quantity=1
+Invalid values flagged  : {'quantity': 1}
+Missing numeric filled  : 2 (strategy: median)
+Missing text filled     : 1 ('Unknown')
+Rows after cleaning     : 120
+--------------------------------------------------------
+
+==================================================================
+3. PYTHON COLLECTIONS
+==================================================================
+Subjects (tuple)        : ('maths', 'science', 'english')
+Grade boundaries (tuple): ((0, 35, 'F'), (35, 50, 'E'), (50, 60, 'D')) ...
+Total records (list)    : 18; first record (dict): {'student_id': 101, 'name': 'Asha Rao', 'department': 'CSE', 'gender': 'F', 'maths': 92.0, 'science': 88, 'english': 79.0, 'attendance_pct': 95.0, 'city': 'Pune', 'total': 259.0, 'average': 86.33, 'percentage': 86.33, 'grade': 'A', 'result': 'Pass', 'remark': 'Excellent', 'attendance_status': 'OK', 'hod': 'Dr. Anita Deshmukh', 'building': 'Block A'}
+Unique departments (set): ['CSE', 'ECE', 'MECH']
+Unique cities (set)     : ['Ahmedabad', 'Bhopal', 'Chandigarh', 'Chennai', 'Delhi', 'Hyderabad', 'Jaipur', 'Kochi', 'Kolkata', 'Lucknow', 'Mumbai', 'Pune', 'Surat', 'Unknown']
+Department counts (dict): {'CSE': 7, 'ECE': 6, 'MECH': 5}
+CSE AND attendance>75 (intersection): [101, 107, 110, 112, 114, 116]
+CSE OR  attendance>75 (union)       : [101, 102, 103, 105, 107, 109, 110, 112, 113, 114, 115, 116, 118, 119]
+CSE but NOT attendance>75 (difference): [103]
+Top 3 by total (sorted + lambda): [('Kiran Das', 264.0), ('Vikram Joshi', 264.0), ('Asha Rao', 259.0)]
+Grade of 90 / 35 / 34 via tuples: A+ / E / F
+
+==================================================================
+4. NUMPY ANALYSIS
+==================================================================
+Array shape      : (18, 3)  dtype: float64  ndim: 2  size: 54
+Subject averages : maths=68.67 science=69.67 english=69.94
+Std deviation    : maths=17.35 science=15.74 english=13.85
+Variance (all)   : 247.13   Min/Max: 28.00 / 92.00
+25th/50th/75th pct: 61.2 / 71.0 / 80.8
+Failing scores (< 35) : [32.0, 28.0, 34.0, 30.0]
+Students failing at least one subject: 4
+Pass/Fail labels (first 5): ['Pass', 'Pass', 'Pass', 'Pass', 'Pass']
+Normalised totals (first 5): [0.96, 0.58, 0.16, 0.56, 0.76]
+Ranks by total (first 5)   : [3, 10, 15, 11, 6]
+After +5 curve, max mark   : 97.00 (never above 100)
+
+==================================================================
+5. PANDAS SERIES & DATAFRAMES
+==================================================================
+Series of total marks indexed by name (top 5):
+name
+Vikram Joshi    264.0
+Kiran Das       264.0
+Asha Rao        259.0
+Neha Singh      257.0
+Sneha Pillai    249.0
+
+--- Students: describe() ---
+       maths  science  english  attendance_pct  total  percentage
+count  18.00    18.00    18.00           18.00  18.00       18.00
+mean   68.67    69.67    69.94           81.08 208.28       69.43
+std    17.86    16.19    14.25            9.80  43.24       14.41
+min    32.00    28.00    30.00           60.00 135.00       45.00
+25%    61.50    60.50    62.25           74.75 170.50       56.84
+50%    71.00    71.50    71.00           81.25 212.50       70.84
+75%    81.00    80.75    78.50           88.38 245.00       81.67
+max    92.00    91.00    89.00           96.00 264.00       88.00
+--- info() ---
+<class 'pandas.DataFrame'>
+RangeIndex: 18 entries, 0 to 17
+Data columns (total 6 columns):
+ #   Column          Non-Null Count  Dtype  
+---  ------          --------------  -----  
+ 0   maths           18 non-null     float64
+ 1   science         18 non-null     int64  
+ 2   english         18 non-null     float64
+ 3   attendance_pct  18 non-null     float64
+ 4   total           18 non-null     float64
+ 5   percentage      18 non-null     float64
+dtypes: float64(5), int64(1)
+memory usage: 996.0 bytes
+--- head(3) ---
+ maths  science  english  attendance_pct  total  percentage
+ 92.00       88    79.00           95.00 259.00       86.33
+ 67.00       72    71.00           81.50 210.00       70.00
+ 45.00       52    58.00           60.00 155.00       51.67
+--- tail(3) ---
+ maths  science  english  attendance_pct  total  percentage
+ 34.00       59    62.00           70.00 155.00       51.67
+ 76.00       80    77.00           88.50 233.00       77.67
+ 66.00       71    30.00           81.00 167.00       55.67
+
+Derived columns, renamed/reordered, merged with department info (first 5):
+ student_id         name department                hod building  total  percentage grade result       remark  attendance_%
+        101     Asha Rao        CSE Dr. Anita Deshmukh  Block A 259.00       86.33     A   Pass    Excellent         95.00
+        102   Ravi Kumar        ECE   Dr. Rajesh Menon  Block B 210.00       70.00     B   Pass    Very Good         81.50
+        103   Meena Iyer        CSE Dr. Anita Deshmukh  Block A 155.00       51.67     D   Pass Satisfactory         60.00
+        104  Sameer Khan       MECH   Dr. Suresh Patil  Block C 207.00       69.00     C   Pass         Good         74.00
+        105 Priya Sharma        ECE   Dr. Rajesh Menon  Block B 233.00       77.67     B   Pass    Very Good         90.00
+
+==================================================================
+6. FILTERING
+==================================================================
+Filter: maths > 80
+Matching records: 5
+ student_id         name  maths
+        101     Asha Rao  92.00
+        107    Kiran Das  88.00
+        110   Neha Singh  85.00
+        113 Sneha Pillai  82.00
+        116 Vikram Joshi  91.00
+
+Filter: department == CSE AND attendance_pct >= 75
+Matching records: 6
+ student_id         name department  attendance_pct
+        101     Asha Rao        CSE           95.00
+        107    Kiran Das        CSE           88.00
+        110   Neha Singh        CSE           79.50
+        112  Rohit Verma        CSE           83.00
+        114  Anjali Nair        CSE           85.00
+        116 Vikram Joshi        CSE           96.00
+
+Filter: department == ECE OR maths > 80
+Matching records: 10
+ student_id         name department  maths
+        101     Asha Rao        CSE  92.00
+        102   Ravi Kumar        ECE  67.00
+        105 Priya Sharma        ECE  78.00
+        107    Kiran Das        CSE  88.00
+        109  Arjun Mehta        ECE  71.00
+        110   Neha Singh        CSE  85.00
+        113 Sneha Pillai        ECE  82.00
+        116 Vikram Joshi        CSE  91.00
+        117   Farhan Ali        ECE  34.00
+        118  Divya Menon        ECE  76.00
+
+Filter: department in ['CSE', 'ECE']
+Matching records: 13
+ student_id         name department  attendance_pct
+        101     Asha Rao        CSE           95.00
+        102   Ravi Kumar        ECE           81.50
+        103   Meena Iyer        CSE           60.00
+        105 Priya Sharma        ECE           90.00
+        107    Kiran Das        CSE           88.00
+        109  Arjun Mehta        ECE           79.00
+        110   Neha Singh        CSE           79.50
+        112  Rohit Verma        CSE           83.00
+        113 Sneha Pillai        ECE           92.00
+        114  Anjali Nair        CSE           85.00
+        116 Vikram Joshi        CSE           96.00
+        117   Farhan Ali        ECE           70.00
+        118  Divya Menon        ECE           88.50
+
+Filter: maths > 100
+Matching records: 0
+No matching records
+
+Filter: region == North AND revenue >= 100000  (showing 5 of 4)
+Matching records: 4
+ order_id    product region   revenue
+     5027     Laptop  North 135000.00
+     5033 Smartphone  North 110000.00
+     5062     Laptop  North 180000.00
+     5088     Laptop  North 180000.00
+
+==================================================================
+7. SORTING
+==================================================================
+Sorted by total (descending), top 5:
+        name department  total  percentage
+   Kiran Das        CSE 264.00       88.00
+Vikram Joshi        CSE 264.00       88.00
+    Asha Rao        CSE 259.00       86.33
+  Neha Singh        CSE 257.00       85.67
+Sneha Pillai        ECE 249.00       83.00
+
+Top 5 by total:
+        name department  total  percentage
+   Kiran Das        CSE 264.00       88.00
+Vikram Joshi        CSE 264.00       88.00
+    Asha Rao        CSE 259.00       86.33
+  Neha Singh        CSE 257.00       85.67
+Sneha Pillai        ECE 249.00       83.00
+
+Bottom 5 by total:
+       name department  total  percentage
+Rahul Gupta       MECH 135.00       45.00
+Pooja Reddy       MECH 144.00       48.00
+ Farhan Ali        ECE 155.00       51.67
+ Meena Iyer        CSE 155.00       51.67
+ Amit Patel       MECH 167.00       55.67
+
+Department ascending, then total descending (first 8):
+        name department  total  percentage
+   Kiran Das        CSE 264.00       88.00
+Vikram Joshi        CSE 264.00       88.00
+    Asha Rao        CSE 259.00       86.33
+  Neha Singh        CSE 257.00       85.67
+ Anjali Nair        CSE 216.00       72.00
+ Rohit Verma        CSE 215.00       71.67
+  Meena Iyer        CSE 155.00       51.67
+Sneha Pillai        ECE 249.00       83.00
+
+Rank column (first 5):
+ rank         name  total
+    1    Kiran Das 264.00
+    1 Vikram Joshi 264.00
+    3     Asha Rao 259.00
+    4   Neha Singh 257.00
+    5 Sneha Pillai 249.00
+
+==================================================================
+8. GROUPING & AGGREGATION
+==================================================================
+By department:
+            students  avg_total  min_total  max_total  avg_pct
+department                                                    
+CSE                7     232.86     155.00     264.00    77.62
+ECE                6     214.17     155.00     249.00    71.39
+MECH               5     166.80     135.00     207.00    55.60
+
+By gender:
+        students  avg_total  min_total  max_total  avg_pct
+gender                                                    
+F              8     218.25     144.00     259.00    72.75
+M             10     200.30     135.00     264.00    66.77
+
+By city:
+            students  avg_total  min_total  max_total  avg_pct
+city                                                          
+Ahmedabad          1     205.00     205.00     205.00    68.33
+Bhopal             1     155.00     155.00     155.00    51.67
+Chandigarh         1     181.00     181.00     181.00    60.33
+Chennai            2     194.00     155.00     233.00    64.67
+Delhi              3     184.00     135.00     210.00    61.33
+Hyderabad          1     144.00     144.00     144.00    48.00
+Jaipur             1     215.00     215.00     215.00    71.67
+Kochi              1     249.00     249.00     249.00    83.00
+Kolkata            1     264.00     264.00     264.00    88.00
+Lucknow            1     257.00     257.00     257.00    85.67
+Mumbai             1     233.00     233.00     233.00    77.67
+Pune               2     261.50     259.00     264.00    87.16
+Surat              1     167.00     167.00     167.00    55.67
+Unknown            1     216.00     216.00     216.00    72.00
+
+By department and gender:
+                   students  avg_total  min_total  max_total  avg_pct
+department gender                                                    
+CSE        F              4     221.75     155.00     259.00    73.92
+           M              3     247.67     215.00     264.00    82.56
+ECE        F              3     238.33     233.00     249.00    79.45
+           M              3     190.00     155.00     210.00    63.33
+MECH       F              1     144.00     144.00     144.00    48.00
+           M              4     172.50     135.00     207.00    57.50
+
+Sales by region:
+         total_revenue  avg_quantity  orders
+region                                      
+East         409040.00         14.64      25
+North       1167920.00         10.07      29
+South        864250.00          9.38      29
+Unknown       15000.00          2.00       1
+West        1519010.00          6.25      36
+
+Sales by category and product:
+                          total_revenue  avg_quantity  orders
+category    product                                          
+Electronics Laptop           1260000.00          2.33      12
+            Monitor           348000.00          3.22       9
+            Smartphone        748000.00          2.83      12
+            Tablet            648000.00          3.00      12
+Furniture   Bookshelf         253500.00          2.60      15
+            Desk              308000.00          2.80      10
+            Office Chair      247500.00          2.75      12
+Stationery  Notebook           46200.00         27.50      14
+            Pen Set            64000.00         25.60      10
+            Stapler            52020.00         20.64      14
+
+Pivot - revenue by region (rows) and category (columns):
+category  Electronics  Furniture  Stationery      Total
+region                                                 
+East        219000.00  126000.00    64040.00  409040.00
+North       947000.00  182000.00    38920.00 1167920.00
+South       619000.00  209500.00    35750.00  864250.00
+Unknown          0.00   15000.00        0.00   15000.00
+West       1219000.00  276500.00    23510.00 1519010.00
+Total      3004000.00  809000.00   162220.00 3975220.00
+
+==================================================================
+9. FREQUENCY & CATEGORICAL ANALYSIS
+==================================================================
+Frequency of department:
+            count  percent
+department                
+CSE             7    38.89
+ECE             6    33.33
+MECH            5    27.78
+
+Frequency of gender:
+        count  percent
+gender                
+M          10    55.56
+F           8    44.44
+
+Frequency of city:
+            count  percent
+city                      
+Delhi           3    16.67
+Pune            2    11.11
+Chennai         2    11.11
+Mumbai          1     5.56
+Kolkata         1     5.56
+Ahmedabad       1     5.56
+Lucknow         1     5.56
+Chandigarh      1     5.56
+Jaipur          1     5.56
+Kochi           1     5.56
+Unknown         1     5.56
+Hyderabad       1     5.56
+Bhopal          1     5.56
+Surat           1     5.56
+
+Cross-tab department vs gender:
+gender      F   M  Total
+department              
+CSE         4   3      7
+ECE         3   3      6
+MECH        1   4      5
+Total       8  10     18
+
+Grade distribution (pd.cut):
+       count  percent
+grade                
+A+         0     0.00
+A          5    27.78
+B          5    27.78
+C          3    16.67
+D          3    16.67
+E          2    11.11
+F          0     0.00
+Most common grade: A
+Most / least frequent department: CSE / MECH
+
+==================================================================
+10. REPORTS
+==================================================================
+==================================================================
+                    STUDENT PERFORMANCE REPORT                    
+                           (2026-11-28)                           
+==================================================================
+Total students analysed : 18
+Overall average         : 69.43%
+Highest / Lowest        : 88.00% (Kiran Das) / 45.00% (Rahul Gupta)
+Pass / Fail             : 14 / 4
+
+--- DEPARTMENT SUMMARY ---
+            students  avg_pct    top_scorer
+department                                 
+CSE                7    77.62     Kiran Das
+ECE                6    71.39  Sneha Pillai
+MECH               5    55.60   Sameer Khan
+
+--- TOP 5 STUDENTS ---
+ student_id         name department  percentage grade
+        107    Kiran Das        CSE       88.00     A
+        116 Vikram Joshi        CSE       88.00     A
+        101     Asha Rao        CSE       86.33     A
+        110   Neha Singh        CSE       85.67     A
+        113 Sneha Pillai        ECE       83.00     A
+
+--- BOTTOM 5 STUDENTS ---
+ student_id        name department  percentage grade
+        106 Rahul Gupta       MECH       45.00     E
+        115 Pooja Reddy       MECH       48.00     E
+        103  Meena Iyer        CSE       51.67     D
+        117  Farhan Ali        ECE       51.67     D
+        119  Amit Patel       MECH       55.67     D
+
+--- GRADE DISTRIBUTION ---
+       count  percent
+grade                
+A+         0     0.00
+A          5    27.78
+B          5    27.78
+C          3    16.67
+D          3    16.67
+E          2    11.11
+F          0     0.00
+Most common grade: A
+
+--- ATTENDANCE CONCERNS (< 75%) ---
+          name  attendance_pct       city
+    Meena Iyer           60.00    Chennai
+   Rahul Gupta           68.00      Delhi
+    Farhan Ali           70.00     Bhopal
+Karan Malhotra           72.00 Chandigarh
+   Sameer Khan           74.00      Delhi
+
+--- INSIGHTS ---
+* CSE has the highest department average (77.62%).
+* 22.2% of students failed at least one subject.
+* Students with attendance below 75% average 19.24 percentage points lower in marks.
+==================================================================
+==================================================================
+                      BUSINESS SALES REPORT                       
+                           (2026-11-28)                           
+==================================================================
+Total orders        : 120
+Total revenue       : 3,975,220.00
+Average order value : 33,126.83
+
+--- REVENUE BY REGION ---
+           revenue
+region            
+West    1519010.00
+North   1167920.00
+South    864250.00
+East     409040.00
+Unknown   15000.00
+
+--- REVENUE BY CATEGORY ---
+               revenue
+category              
+Electronics 3004000.00
+Furniture    809000.00
+Stationery   162220.00
+
+Best product  : Laptop (1,260,000.00)
+Worst product : Notebook (46,200.00)
+Best month    : June 2026
+
+--- MONTHLY TREND ---
+          revenue  change_%
+month                      
+2026-01 637270.00        - 
+2026-02 566890.00    -11.04
+2026-03 732210.00     29.16
+2026-04 670910.00     -8.37
+2026-05 521720.00    -22.24
+2026-06 846220.00     62.20
+
+--- INSIGHTS ---
+* West is the top region with 38.21% of revenue.
+* Electronics contributes 75.57% of total revenue.
+* Revenue was highest in June 2026 (846,220.00).
+==================================================================
+==================================================================
+                       DATA QUALITY REPORT                        
+                           (2026-11-28)                           
+==================================================================
+
+### Dataset: students
+Rows before / after     : 20 / 18
+Missing values (before) : maths=1, english=2, city=1
+Non-numeric text found  : none
+Invalid values flagged  : none
+Exact duplicate rows    : 2
+Duplicate ids removed   : 0
+Fixes applied:
+  - numeric filled (median): {'maths': 1, 'english': 2}
+  - text filled 'Unknown' : 1  (rows dropped: 0)
+  - text standardised (strip + case)
+
+### Dataset: sales
+Rows before / after     : 122 / 120
+Missing values (before) : region=1, quantity=1
+Non-numeric text found  : none
+Invalid values flagged  : {'quantity': 1}
+Exact duplicate rows    : 2
+Duplicate ids removed   : 0
+Fixes applied:
+  - numeric filled (median): {'quantity': 2}
+  - text filled 'Unknown' : 1  (rows dropped: 0)
+  - text standardised (strip + case)
+==================================================================
+
+Reports exported to /home/claude/student_data_processing/output
